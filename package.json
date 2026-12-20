@@ -1,0 +1,1 @@
+{"name":"jwt-refresh-lab","version":"1.0.0","private":true,"type":"module","description":"Laboratório de autenticação com JWT: acesso curto assinado, renovação com rotação e detecção de reuso que revoga a família.","scripts":{"test":"node --test tests/tokens.test.js","exemplo":"node examples/uso.js"}}
