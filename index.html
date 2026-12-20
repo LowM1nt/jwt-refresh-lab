@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de JWT e Renovação de Token</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pagina">
+  <header class="topo">
+    <span class="selo"><span class="ponto"></span> Autenticação</span>
+    <h1>Acesso curto, renovação com rotação</h1>
+    <p class="sub">O token de acesso dura 15 minutos e é validado pela assinatura, sem consultar o servidor. O token de renovação dura 7 dias, fica guardado no servidor e é trocado a cada uso. Se um token já gasto aparecer de novo, a família inteira é revogada.</p>
+  </header>
+
+  <section class="cartao">
+    <div class="acoes" style="margin-top:0">
+      <button class="primario" id="entrar">Entrar</button>
+      <button class="secundario" id="renovar" disabled>Renovar token</button>
+      <button class="secundario" id="reusar" disabled>Reusar token antigo</button>
+      <button class="secundario" id="sair" disabled>Sair</button>
+    </div>
+    <div class="tokens">
+      <div class="token">
+        <h3>Token de acesso (JWT, 15 minutos)</h3>
+        <code id="acesso">nenhum</code>
+        <div class="estado"><span class="selo baixa" id="estado-acesso"><span class="ponto"></span> aguardando entrada</span></div>
+      </div>
+      <div class="token">
+        <h3>Token de renovação (opaco, 7 dias)</h3>
+        <code id="renovacao">nenhum</code>
+        <div class="estado"><span class="selo media" id="estado-renovacao"><span class="ponto"></span> aguardando entrada</span></div>
+      </div>
+    </div>
+    <div class="log" id="log"></div>
+  </section>
+
+  <section class="grade">
+    <div class="cartao passo"><span class="numero">1</span><h2>Acesso curto</h2><p>Se vazar, o estrago dura minutos. A assinatura HMAC-SHA256 impede adulterar o conteúdo.</p></div>
+    <div class="cartao passo"><span class="numero">2</span><h2>Rotação a cada uso</h2><p>Cada renovação gasta o token apresentado e emite outro. Token gasto não deveria voltar.</p></div>
+    <div class="cartao passo"><span class="numero">3</span><h2>Reuso revoga a família</h2><p>Token gasto reaparecendo é sinal de cópia: todos os tokens daquela entrada caem juntos.</p></div>
+  </section>
+
+  <footer class="rodape">Simulação no navegador da mesma regra do código em <code>src/tokens.js</code>, com 14 testes. Projeto pessoal de estudo, sem dado real. <a href="https://github.com/LowM1nt/jwt-refresh-lab">Código no GitHub</a></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
